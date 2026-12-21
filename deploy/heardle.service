@@ -1,0 +1,15 @@
+[Unit]
+Description=Heardle (Next.js)
+After=network-online.target exe-aws-wif-token.service
+Wants=exe-aws-wif-token.timer
+
+[Service]
+User=exedev
+WorkingDirectory=/home/exedev/heardle/repo
+EnvironmentFile=/home/exedev/heardle/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npx next start --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
